@@ -89,7 +89,7 @@ test('@N06 permite quem completa dezoito anos hoje e recusa quem completa amanh�
   await app.reservation.customerValues({ ...otherCustomer, birthDate: birthDateBeforeAge(18) });
 });
 
-test('@N07 valida limites dos campos e mantém os demais dados após erro', async ({ app, rover, customer }) => {
+test('@N07 valida limites dos campos e mantém os demais dados após erro', async ({ app, rover, secondRover, customer, otherCustomer }) => {
   await openCatalog(app);
   await app.catalog.chooseRover(rover.model);
   await app.duration.continue();
@@ -114,6 +114,20 @@ test('@N07 valida limites dos campos e mantém os demais dados após erro', asyn
   await app.reservation.confirm();
   await app.reservation.expectAlert('e-mail válido');
   await app.reservation.customerValues({ ...customer, name: 'Ana QA', email: 'email-invalido' });
+
+  const minimumCustomer = { ...customer, name: 'Ana', passport: faker.string.alphanumeric(5).toUpperCase() };
+  await app.reservation.fillCustomer(minimumCustomer);
+  await app.reservation.confirm();
+  await app.reservation.expectReceipt(minimumCustomer, rover, 1, '101.25');
+  await app.reservation.finishReceipt();
+
+  const maximumCustomer = { ...otherCustomer, name: 'A'.repeat(120), passport: faker.string.alphanumeric(30).toUpperCase() };
+  await app.start.startRental();
+  await app.catalog.chooseRover(secondRover.model);
+  await app.duration.continue();
+  await app.reservation.fillCustomer(maximumCustomer);
+  await app.reservation.confirm();
+  await app.reservation.expectReceipt(maximumCustomer, secondRover, 1, '101.25');
 });
 
 test('@N08 recusa passaporte que já possui reserva confirmada e mantém os dados', async ({ app, database, rover, customer }) => {

@@ -20,7 +20,7 @@ export class DurationPage {
   }
 
   async expectTotal(amount: string) {
-    await expect(this.page.getByText(`USD ${amount}`, { exact: true }).last()).toBeVisible();
+    await expect(this.page.getByTestId('order-total')).toHaveText(`USD ${amount}`);
   }
 
   async continue() {

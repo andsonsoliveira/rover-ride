@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      BASE_URL: https://rover-ride-rouge.vercel.app
+      BASE_URL: ${{ vars.BASE_URL }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

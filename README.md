@@ -8,11 +8,11 @@ O [teste de ambiente](tests/environment.spec.ts) verifica a tela inicial e o car
 | --- | --- |
 | `@N01` | Dez rovers ordenados por diária e código. |
 | `@N02` | Rover reservado indisponível, sem preço nem seleção. |
-| `@N03` | Uma diária inicial e totais para uma, duas e três diárias. |
+| `@N03` | Uma diária inicial e atualização do total no rodapé para uma, duas e três diárias. |
 | `@N04` | Confirmação da locação, conteúdo e privacidade do recibo. |
 | `@N05` | Indisponibilidade no catálogo após confirmar a reserva. |
 | `@N06` | Aceite de quem completa 18 anos hoje e recusa de quem completa amanhã. |
-| `@N07` | Limites de nome e passaporte, e-mail inválido e preservação dos dados após erro. |
+| `@N07` | Limites inválidos de nome e passaporte, e-mail inválido e preservação dos dados após erro; reservas aceitas com nome/passaporte de 3/5 e 120/30 caracteres, conferidos integralmente no recibo. |
 | `@N08` | Recusa de passaporte com reserva confirmada, preservando os dados. |
 | `@N09` | Recusa quando outra pessoa reserva o rover durante o preenchimento. |
 | `@N10` | Consulta por código e passaporte com normalização de espaços e maiúsculas. |
@@ -39,6 +39,8 @@ yarn playwright install --with-deps chromium
 ## Configuração do banco
 
 A suíte usa Kysely e PostgreSQL para consultar o catálogo e criar dados sintéticos. A aplicação de destino e os testes precisam apontar para o **mesmo projeto Supabase de testes**, com migrations e seed já aplicadas pelo setup oficial do aplicativo e o catálogo inicial de dez rovers.
+
+O [.env.example](.env.example) documenta as variáveis com uma conexão fictícia. Mantenha os valores reais somente no ambiente ou no `.env` ignorado pelo Git.
 
 Na raiz da suíte, execute:
 
@@ -120,7 +122,7 @@ Screenshots e traces são mantidos para falhas, inclusive com zero retries; víd
 
 O workflow [Rover Ride tests](.github/workflows/tests.yml) executa a suíte em cada `push`, por solicitação manual e diariamente às **12:00 UTC (08:00 em Manaus)**. As execuções compartilham um grupo de concorrência para evitar duas suítes simultâneas no mesmo Supabase. O job instala as dependências e o Chromium com as bibliotecas de sistema e executa `yarn test`.
 
-A `BASE_URL` está definida diretamente no workflow como `https://rover-ride-rouge.vercel.app`. Configure `DATABASE_URL` como segredo do repositório em **Settings → Secrets and variables → Actions → New repository secret**, usando a conexão ao mesmo banco da aplicação.
+O workflow lê `BASE_URL` de `${{ vars.BASE_URL }}`. Em **Settings → Secrets and variables → Actions → Variables**, mantenha a variável do repositório `BASE_URL` com o valor `https://rover-ride-rouge.vercel.app`. Configure `DATABASE_URL` como segredo do repositório em **Settings → Secrets and variables → Actions → New repository secret**, usando a conexão ao mesmo banco da aplicação.
 
 Para iniciar manualmente, abra **Actions → Rover Ride tests → Run workflow**. Ao terminar, abra a execução e baixe em **Artifacts** o pacote `rover-ride-playwright-<número>`, que contém `reports/html/`, `reports/junit.xml` e `test-results/`. O upload é solicitado mesmo quando os testes falham, e os artefatos ficam disponíveis por 14 dias. Uma falha definitiva mantém o job com status de falha.
 
