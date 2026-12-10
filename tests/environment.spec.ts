@@ -7,7 +7,6 @@ test('Etapa 0: Kiosk abre e carrega o catálogo inicial', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Consultar minha reserva' })).toBeVisible();
   await page.getByRole('link', { name: 'Quero alugar um Rover' }).click();
   await expect(page).toHaveURL(/\/rovers\/?$/);
-  // O banco novo deve apresentar os dez rovers do catálogo inicial.
   await expect(page.getByTestId('rover-tile')).toHaveCount(10);
   await expect(page.locator('[data-testid="rover-tile"][data-available="true"]')).toHaveCount(10);
 });

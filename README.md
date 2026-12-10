@@ -49,3 +49,11 @@ Fazer um único commit ao concluir cada etapa. Ambiente da Etapa 0 validado. Men
 - `docs/requirements.md` e `docs/schemas.md`: materiais oficiais recebidos.
 - README do pacote `rover-ride-aluno-52831e3.zip`: instalação acadêmica.
 - https://playwright.dev/docs/intro
+
+## Convenção de código
+
+Em todas as etapas, escrever código sem comentários e usar nomes claros. Manter a documentação, os prompts e as skills exigidos pelo desafio.
+
+## Etapa 1 — design de testes
+
+As seis funcionalidades, a rastreabilidade e as lacunas estão em [docs/kiosk/README.md](docs/kiosk/README.md). Os cenários foram revisados contra `docs/requirements.md`; a execução no navegador pertence à Etapa 2. Prompts e registro de skills estão em `docs/prompts/etapa-1.md` e `docs/skills/README.md`.
