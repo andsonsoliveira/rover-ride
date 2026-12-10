@@ -1,90 +1,134 @@
-# Rover Ride — suíte de testes
+# Rover Ride — suíte de testes do Kiosk
 
-Desafio oficial Rover Ride, Método ADT do Papito. Este repositório contém somente a suíte Playwright com TypeScript e os documentos de referência. A aplicação acadêmica fica em `../rover-ride-app`.
+Suíte Playwright com TypeScript do desafio Rover Ride, Método ADT do Papito. Os **13 testes** verificam a abertura do Kiosk e os fluxos de locação e consulta: catálogo de dez rovers, ordenação por diária, disponibilidade, cálculo de uma a três diárias, confirmação e recibo, idade mínima de 18 anos, validação dos dados, exclusividade de passaporte, disputa pelo mesmo rover e busca de reservas.
 
-## Etapa 0 — ambiente validado
+O [teste de ambiente](tests/environment.spec.ts) verifica a tela inicial e o carregamento do catálogo. Os outros [12 testes](tests/kiosk.spec.ts) têm as tags abaixo:
 
-Ambiente conferido: Node 22.14.0, Yarn Classic 1.22.22, Git 2.34.1 e Corepack 0.31.0. O pacote do aplicativo exige Yarn 4.18.0, selecionado pelo Corepack na pasta dele.
+| Tag | Cobertura |
+| --- | --- |
+| `@N01` | Dez rovers ordenados por diária e código. |
+| `@N02` | Rover reservado indisponível, sem preço nem seleção. |
+| `@N03` | Uma diária inicial e totais para uma, duas e três diárias. |
+| `@N04` | Confirmação da locação, conteúdo e privacidade do recibo. |
+| `@N05` | Indisponibilidade no catálogo após confirmar a reserva. |
+| `@N06` | Aceite de quem completa 18 anos hoje e recusa de quem completa amanhã. |
+| `@N07` | Limites de nome e passaporte, e-mail inválido e preservação dos dados após erro. |
+| `@N08` | Recusa de passaporte com reserva confirmada, preservando os dados. |
+| `@N09` | Recusa quando outra pessoa reserva o rover durante o preenchimento. |
+| `@N10` | Consulta por código e passaporte com normalização de espaços e maiúsculas. |
+| `@N11` | Ausência de resultado para reserva cancelada e código parcial. |
+| `@N12` | Obrigatoriedade do campo de consulta. |
 
-Instale as dependências da suíte e o Chromium:
+Os [cenários da Etapa 1](docs/kiosk/README.md) descrevem um escopo maior, incluindo inatividade; a cobertura automatizada atual está limitada aos casos acima. A [arquitetura da suíte](docs/arquitetura.md) detalha o mapeamento. Este repositório contém os testes e a documentação; a aplicação acadêmica fica em `../rover-ride-app`.
+
+## Instalação
+
+Use Node.js **20.12.0 ou superior** e Yarn Classic **1.22.22**, conforme o [package.json](package.json). O GitHub Actions usa Node.js 22. Na raiz deste repositório:
 
 ```bash
 yarn install --frozen-lockfile
 yarn playwright install chromium
 ```
 
-O `yarn.lock` fixa as versões das dependências. Inicie o aplicativo em outro terminal, após concluir o wizard oficial com um projeto Supabase novo e exclusivo:
+O `yarn.lock` fixa as dependências. Em Linux, para instalar também as bibliotecas de sistema exigidas pelo navegador, use:
+
+```bash
+yarn playwright install --with-deps chromium
+```
+
+## Configuração do banco
+
+A suíte usa Kysely e PostgreSQL para consultar o catálogo e criar dados sintéticos. A aplicação de destino e os testes precisam apontar para o **mesmo projeto Supabase de testes**, com migrations e seed já aplicadas pelo setup oficial do aplicativo e o catálogo inicial de dez rovers.
+
+Na raiz da suíte, execute:
+
+```bash
+yarn db:configure
+```
+
+O [script de configuração](scripts/configure-database-url.mjs) solicita a senha PostgreSQL com entrada oculta, testa a conexão com `SELECT 1` e grava `DATABASE_URL` no `.env` local, preservando as outras variáveis. O host, o usuário e o banco estão definidos no script para o projeto Supabase usado neste desafio. Esse comando não cria tabelas nem aplica migrations ou seed. Para outro projeto, forneça a `DATABASE_URL` correspondente pelo ambiente ou pelo `.env` local.
+
+As fixtures criam rovers e clientes sintéticos e removem as reservas e os rovers próprios ao finalizar os casos. Evite execuções simultâneas contra o mesmo banco, pois há verificações da contagem do catálogo. Não versione `.env`, senhas ou tokens; o `.gitignore` exclui os arquivos locais de configuração e os artefatos de execução.
+
+## Execução local e na Vercel
+
+Para testar localmente, conclua o setup oficial da aplicação e inicie-a em outro terminal. O pacote da aplicação usa Yarn 4.18.0 via Corepack:
 
 ```bash
 cd ../rover-ride-app
 corepack yarn start
 ```
 
-Valide a suíte:
+Na raiz deste repositório, valide os tipos e rode a suíte contra `http://localhost:3000`:
 
 ```bash
 yarn typecheck
-yarn test
+BASE_URL=http://localhost:3000 yarn test
 ```
 
-## Relatórios e evidências do Playwright
+`yarn test` também usa essa URL por padrão quando `BASE_URL` não está definida. O Playwright não inicia a aplicação automaticamente.
 
-`yarn test` gera o relatório HTML em `reports/html/` e o relatório JUnit em `reports/junit.xml`.
-Abra o HTML com:
+Para executar contra o Kiosk publicado na Vercel, mantendo a conexão ao banco usado pela aplicação:
+
+```bash
+BASE_URL=https://rover-ride-rouge.vercel.app yarn test
+```
+
+Para filtrar por tag, use `--grep`. O teste de ambiente não possui tag:
+
+```bash
+yarn test --grep '@N04'
+BASE_URL=https://rover-ride-rouge.vercel.app yarn test --grep '@N04|@N08'
+```
+
+Outros comandos disponíveis:
+
+```bash
+yarn test --list
+yarn test:headed
+yarn test:ui
+```
+
+A [configuração do Playwright](playwright.config.ts) usa Chromium, viewport de 1080 × 1920, locale `pt-BR` e um worker. Não há retries locais; no CI, são permitidas duas novas tentativas por teste com falha.
+
+## Relatórios e evidências
+
+As execuções geram HTML em `reports/html/` e JUnit em `reports/junit.xml`. Abra o relatório HTML com:
 
 ```bash
 yarn report
 ```
 
-Consulte o JUnit com `less reports/junit.xml`. Em caso de falha, localize a screenshot e o trace com:
+O JUnit pode ser consultado em um editor ou com `less reports/junit.xml`. Screenshots e traces de falhas ficam nas subpastas de `test-results/`. Para localizá-los:
 
 ```bash
 find test-results -type f \( -name 'test-failed-*.png' -o -name 'trace.zip' \) -print
 ```
 
-Os arquivos ficam em `test-results/`, dentro da pasta criada para o teste. Abra o trace com:
+Abra um trace substituindo `PASTA_DO_TESTE` pela pasta encontrada:
 
 ```bash
-npx playwright show-trace test-results/<pasta-do-teste>/trace.zip
+yarn playwright show-trace test-results/PASTA_DO_TESTE/trace.zip
 ```
 
-Screenshots e traces são mantidos apenas para falhas, inclusive quando `retries` é zero. Vídeos ficam desativados. Os relatórios e artefatos de execução são ignorados pelo Git; as evidências revisadas e versionadas da Etapa 2 permanecem em `output/evidence/`.
+Screenshots e traces são mantidos para falhas, inclusive com zero retries; vídeos estão desativados. Relatórios e artefatos de execução são ignorados pelo Git. As evidências revisadas da Etapa 2 permanecem versionadas:
+
+- [Reserva confirmada: resultado](output/reserva-confirmada.md) e [imagem do recibo](output/evidence/reserva-confirmada.png).
+- [Reserva recusada: resultado](output/reserva-recusada.md) e [imagem da recusa](output/evidence/reserva-recusada.png).
 
 ## GitHub Actions
 
-O workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) executa a regressão em cada `push`, por solicitação manual e diariamente às **12:00 UTC (08:00 em Manaus, UTC−4)**. As execuções compartilham um grupo de concorrência para não rodar duas suítes simultaneamente contra o mesmo Supabase. O job usa Node.js 22, Yarn Classic 1.22.22, instala as dependências pelo `yarn.lock` e instala o Chromium com as dependências de sistema.
+O workflow [Rover Ride tests](.github/workflows/tests.yml) executa a suíte em cada `push`, por solicitação manual e diariamente às **12:00 UTC (08:00 em Manaus)**. As execuções compartilham um grupo de concorrência para evitar duas suítes simultâneas no mesmo Supabase. O job instala as dependências e o Chromium com as bibliotecas de sistema e executa `yarn test`.
 
-Para executar manualmente, abra a aba **Actions**, selecione **Rover Ride tests** e clique em **Run workflow**. O repositório precisa ter a variável `BASE_URL` configurada pelo workflow e o segredo `DATABASE_URL` em **Settings → Secrets and variables → Actions → New repository secret**; nunca coloque a URL com senha em arquivos ou logs.
+A `BASE_URL` está definida diretamente no workflow como `https://rover-ride-rouge.vercel.app`. Configure `DATABASE_URL` como segredo do repositório em **Settings → Secrets and variables → Actions → New repository secret**, usando a conexão ao mesmo banco da aplicação.
 
-Depois que a execução terminar, abra o run em **Actions**, localize **Artifacts** e baixe `rover-ride-playwright-<número>`. O pacote contém `reports/html/`, `reports/junit.xml` e `test-results/`, inclusive screenshots e traces gerados quando uma execução falha. O upload acontece mesmo com falha nos testes, mas uma falha mantém o job vermelho.
+Para iniciar manualmente, abra **Actions → Rover Ride tests → Run workflow**. Ao terminar, abra a execução e baixe em **Artifacts** o pacote `rover-ride-playwright-<número>`, que contém `reports/html/`, `reports/junit.xml` e `test-results/`. O upload é solicitado mesmo quando os testes falham, e os artefatos ficam disponíveis por 14 dias. Uma falha definitiva mantém o job com status de falha.
 
-O teste de ambiente verifica a tela inicial e o catálogo inicial de dez rovers em `http://localhost:3000`. Deve rodar antes de criar reservas. A configuração aceita outra URL pela variável de ambiente `BASE_URL`. Validação em 10/12/2026:
+## Cenários, referências e prompts
 
-- Verificação TypeScript (`tsc --noEmit`): aprovada.
-- Supabase: migrations e seed aplicadas pelo wizard oficial, conforme saída do terminal do aluno.
-- Playwright 1.65.2 / Chromium: `yarn test` executado no terminal do aluno, com **1 passed (3.3s)**. O teste confirmou a tela inicial e os dez rovers disponíveis.
-- Arquivos `.env`, estado de autenticação, dependências e relatórios excluídos do versionamento pelo `.gitignore`.
-
-A execução do navegador foi feita no host porque o sandbox da sessão bloqueia o Chromium e o acesso ao servidor local.
-
-## Credenciais e artefatos
-
-Não colocar senhas, tokens, chaves Supabase ou configuração do aplicativo neste repositório. Arquivos `.env`, dependências, relatórios e traces estão ignorados. A suíte de interface não precisa de credenciais Supabase. A publishable key do aplicativo é configurada pelo wizard na pasta irmã; nunca usar secret key ou service role no navegador.
-
-## Histórico por etapa
-
-Fazer um único commit ao concluir cada etapa. Ambiente da Etapa 0 validado. Mensagem do commit de encerramento: `chore: conclui etapa 0 com ambiente e Playwright configurados`.
-
-## Referências
-
-- `docs/requirements.md` e `docs/schemas.md`: materiais oficiais recebidos.
-- README do pacote `rover-ride-aluno-52831e3.zip`: instalação acadêmica.
-- https://playwright.dev/docs/intro
-
-## Convenção de código
-
-Em todas as etapas, escrever código sem comentários e usar nomes claros. Manter a documentação, os prompts e as skills exigidos pelo desafio.
-
-## Etapa 1 — design de testes
-
-As seis funcionalidades, a rastreabilidade e as lacunas estão em [docs/kiosk/README.md](docs/kiosk/README.md). Os cenários foram revisados contra `docs/requirements.md`; a execução no navegador pertence à Etapa 2. Prompts e registro de skills estão em `docs/prompts/etapa-1.md` e `docs/skills/README.md`.
+- [Cenários e rastreabilidade do Kiosk](docs/kiosk/README.md): [catálogo](docs/kiosk/catalogo.md), [diárias](docs/kiosk/diarias.md), [dados e confirmação](docs/kiosk/dados-e-confirmacao.md), [recibo](docs/kiosk/recibo.md), [consulta](docs/kiosk/consulta.md) e [inatividade](docs/kiosk/inatividade.md).
+- Materiais oficiais: [requisitos](docs/requirements.md) e [schemas](docs/schemas.md). A instalação acadêmica está no README do pacote `rover-ride-aluno-52831e3.zip`.
+- Prompts: [Etapa 1](docs/prompts/etapa-1.md), [Etapa 2](docs/prompts/etapa-2.md), [Etapa 3](docs/prompts/etapa-3.md), [Etapa 4](docs/prompts/etapa-4.md), [Etapa 5](docs/prompts/etapa-5.md) e [Etapa 6](docs/prompts/etapa-6.md).
+- [Registro de skills](docs/skills/README.md).
+- Validações registradas: [suíte da Etapa 3](output/etapa-3.md), [Vercel na Etapa 4](output/etapa-4.md) e [relatórios na Etapa 5](output/etapa-5.md).
+- [Documentação do Playwright](https://playwright.dev/docs/intro).
