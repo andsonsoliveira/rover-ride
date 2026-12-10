@@ -9,3 +9,7 @@ Não foi fornecida uma skill oficial do Módulo 3. Não se atribui equivalência
 ## Etapa 4
 
 Nenhuma skill foi invocada. O registro da etapa identifica as ferramentas Playwright MCP e Playwright Test separadamente de skills.
+
+## Etapa 5
+
+Nenhuma skill foi invocada. Playwright Test e Playwright Trace Viewer foram usados como ferramentas, conforme `docs/skills/etapa-5.md`.

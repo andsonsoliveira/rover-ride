@@ -27,6 +27,29 @@ yarn typecheck
 yarn test
 ```
 
+## Relatórios e evidências do Playwright
+
+`yarn test` gera o relatório HTML em `reports/html/` e o relatório JUnit em `reports/junit.xml`.
+Abra o HTML com:
+
+```bash
+yarn report
+```
+
+Consulte o JUnit com `less reports/junit.xml`. Em caso de falha, localize a screenshot e o trace com:
+
+```bash
+find test-results -type f \( -name 'test-failed-*.png' -o -name 'trace.zip' \) -print
+```
+
+Os arquivos ficam em `test-results/`, dentro da pasta criada para o teste. Abra o trace com:
+
+```bash
+npx playwright show-trace test-results/<pasta-do-teste>/trace.zip
+```
+
+Screenshots e traces são mantidos apenas para falhas, inclusive quando `retries` é zero. Vídeos ficam desativados. Os relatórios e artefatos de execução são ignorados pelo Git; as evidências revisadas e versionadas da Etapa 2 permanecem em `output/evidence/`.
+
 O teste de ambiente verifica a tela inicial e o catálogo inicial de dez rovers em `http://localhost:3000`. Deve rodar antes de criar reservas. A configuração aceita outra URL pela variável de ambiente `BASE_URL`. Validação em 10/12/2026:
 
 - Verificação TypeScript (`tsc --noEmit`): aprovada.

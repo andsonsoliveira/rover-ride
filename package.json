@@ -11,7 +11,7 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
-    "report": "playwright show-report",
+    "report": "playwright show-report reports/html",
     "typecheck": "tsc --noEmit",
     "db:configure": "node scripts/configure-database-url.mjs"
   },
