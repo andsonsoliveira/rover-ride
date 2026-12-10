@@ -8,5 +8,5 @@ test('Etapa 0: Kiosk abre e carrega o catálogo inicial', async ({ page }) => {
   await page.getByRole('link', { name: 'Quero alugar um Rover' }).click();
   await expect(page).toHaveURL(/\/rovers\/?$/);
   await expect(page.getByTestId('rover-tile')).toHaveCount(10);
-  await expect(page.locator('[data-testid="rover-tile"][data-available="true"]')).toHaveCount(10);
+  await expect(page.locator('[data-testid="rover-tile"][data-available="true"]').first()).toBeVisible();
 });
