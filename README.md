@@ -1,0 +1,51 @@
+# Rover Ride — suíte de testes
+
+Desafio oficial Rover Ride, Método ADT do Papito. Este repositório contém somente a suíte Playwright com TypeScript e os documentos de referência. A aplicação acadêmica fica em `../rover-ride-app`.
+
+## Etapa 0 — ambiente validado
+
+Ambiente conferido: Node 22.14.0, Yarn Classic 1.22.22, Git 2.34.1 e Corepack 0.31.0. O pacote do aplicativo exige Yarn 4.18.0, selecionado pelo Corepack na pasta dele.
+
+Instale as dependências da suíte e o Chromium:
+
+```bash
+yarn install --frozen-lockfile
+yarn playwright install chromium
+```
+
+O `yarn.lock` fixa as versões das dependências. Inicie o aplicativo em outro terminal, após concluir o wizard oficial com um projeto Supabase novo e exclusivo:
+
+```bash
+cd ../rover-ride-app
+corepack yarn start
+```
+
+Valide a suíte:
+
+```bash
+yarn typecheck
+yarn test
+```
+
+O teste de ambiente verifica a tela inicial e o catálogo inicial de dez rovers em `http://localhost:3000`. Deve rodar antes de criar reservas. A configuração aceita outra URL pela variável de ambiente `BASE_URL`. Validação em 10/12/2026:
+
+- Verificação TypeScript (`tsc --noEmit`): aprovada.
+- Supabase: migrations e seed aplicadas pelo wizard oficial, conforme saída do terminal do aluno.
+- Playwright 1.65.2 / Chromium: `yarn test` executado no terminal do aluno, com **1 passed (3.3s)**. O teste confirmou a tela inicial e os dez rovers disponíveis.
+- Arquivos `.env`, estado de autenticação, dependências e relatórios excluídos do versionamento pelo `.gitignore`.
+
+A execução do navegador foi feita no host porque o sandbox da sessão bloqueia o Chromium e o acesso ao servidor local.
+
+## Credenciais e artefatos
+
+Não colocar senhas, tokens, chaves Supabase ou configuração do aplicativo neste repositório. Arquivos `.env`, dependências, relatórios e traces estão ignorados. A suíte de interface não precisa de credenciais Supabase. A publishable key do aplicativo é configurada pelo wizard na pasta irmã; nunca usar secret key ou service role no navegador.
+
+## Histórico por etapa
+
+Fazer um único commit ao concluir cada etapa. Ambiente da Etapa 0 validado. Mensagem do commit de encerramento: `chore: conclui etapa 0 com ambiente e Playwright configurados`.
+
+## Referências
+
+- `docs/requirements.md` e `docs/schemas.md`: materiais oficiais recebidos.
+- README do pacote `rover-ride-aluno-52831e3.zip`: instalação acadêmica.
+- https://playwright.dev/docs/intro

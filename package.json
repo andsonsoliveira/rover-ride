@@ -1,0 +1,22 @@
+{
+  "name": "rover-ride-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Suíte Playwright do desafio Rover Ride — Método ADT",
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22",
+    "typescript": "7.0.2"
+  }
+}
