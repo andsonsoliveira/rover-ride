@@ -50,6 +50,14 @@ npx playwright show-trace test-results/<pasta-do-teste>/trace.zip
 
 Screenshots e traces são mantidos apenas para falhas, inclusive quando `retries` é zero. Vídeos ficam desativados. Os relatórios e artefatos de execução são ignorados pelo Git; as evidências revisadas e versionadas da Etapa 2 permanecem em `output/evidence/`.
 
+## GitHub Actions
+
+O workflow [`.github/workflows/tests.yml`](.github/workflows/tests.yml) executa a regressão em cada `push`, por solicitação manual e diariamente às **12:00 UTC (08:00 em Manaus, UTC−4)**. As execuções compartilham um grupo de concorrência para não rodar duas suítes simultaneamente contra o mesmo Supabase. O job usa Node.js 22, Yarn Classic 1.22.22, instala as dependências pelo `yarn.lock` e instala o Chromium com as dependências de sistema.
+
+Para executar manualmente, abra a aba **Actions**, selecione **Rover Ride tests** e clique em **Run workflow**. O repositório precisa ter a variável `BASE_URL` configurada pelo workflow e o segredo `DATABASE_URL` em **Settings → Secrets and variables → Actions → New repository secret**; nunca coloque a URL com senha em arquivos ou logs.
+
+Depois que a execução terminar, abra o run em **Actions**, localize **Artifacts** e baixe `rover-ride-playwright-<número>`. O pacote contém `reports/html/`, `reports/junit.xml` e `test-results/`, inclusive screenshots e traces gerados quando uma execução falha. O upload acontece mesmo com falha nos testes, mas uma falha mantém o job vermelho.
+
 O teste de ambiente verifica a tela inicial e o catálogo inicial de dez rovers em `http://localhost:3000`. Deve rodar antes de criar reservas. A configuração aceita outra URL pela variável de ambiente `BASE_URL`. Validação em 10/12/2026:
 
 - Verificação TypeScript (`tsc --noEmit`): aprovada.

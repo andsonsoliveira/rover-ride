@@ -1,0 +1,60 @@
+name: Rover Ride tests
+
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * *'
+
+concurrency:
+  group: rover-ride-supabase-sandbox
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_URL: https://rover-ride-rouge.vercel.app
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+          cache-dependency-path: yarn.lock
+
+      - name: Activate Yarn Classic
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+          yarn --version
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Install Playwright Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright suite
+        run: yarn test
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Upload Playwright reports and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rover-ride-playwright-${{ github.run_number }}
+          path: |
+            reports/html/
+            reports/junit.xml
+            test-results/
+          if-no-files-found: warn
+          retention-days: 14

@@ -13,3 +13,7 @@ Nenhuma skill foi invocada. O registro da etapa identifica as ferramentas Playwr
 ## Etapa 5
 
 Nenhuma skill foi invocada. Playwright Test e Playwright Trace Viewer foram usados como ferramentas, conforme `docs/skills/etapa-5.md`.
+
+## Etapa 6
+
+Nenhuma skill foi invocada. O GitHub CLI foi usado como ferramenta para o repositório, segredos e execução do workflow, conforme `docs/skills/etapa-6.md`.
