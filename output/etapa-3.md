@@ -2,7 +2,7 @@
 
 ## Fonte de cobertura
 
-Fonte oficial: matriz de tags N01–N12 transcrita pelo professor e enviada pelo usuário em 10/12/2026. O mapeamento, preparações, ações, asserções e arquivo de cada teste constam em `docs/arquitetura.md`. Requisitos e critérios de dados seguem `docs/requirements.md` e `docs/schemas.md`.
+A cobertura segue a matriz N01–N12 do desafio. O mapeamento, preparações, ações, asserções e arquivo de cada teste constam em `docs/arquitetura.md`. Requisitos e critérios de dados seguem `docs/requirements.md` e `docs/schemas.md`.
 
 ## Validação
 

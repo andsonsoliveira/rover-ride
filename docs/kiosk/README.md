@@ -42,7 +42,7 @@ Nenhuma pergunta abaixo autoriza implementar ou exigir uma resposta presumida. O
 
 | ID | Pendência | Tratamento |
 | --- | --- | --- |
-| P-01 | O exemplo `docs/storefront/README.md` do Lunar Pass não foi fornecido nem encontrado nos diretórios locais consultados (`~/Projetos` e `~/Downloads`). | O conteúdo foi organizado por fonte, rastreabilidade, lacunas, impacto e estado. A comparação do formato exato com o exemplo permanece pendente de acesso ao material. |
+| P-01 | O exemplo de referência do Lunar Pass não estava disponível na Etapa 1. | O conteúdo foi organizado por fonte, rastreabilidade, lacunas, impacto e estado. A comparação do formato exato com o exemplo permanece pendente de acesso ao material. |
 | P-02 | Registro histórico da Etapa 1. A Etapa 2 executou dois exemplos e a automação começou na Etapa 3. | Consulte a [matriz atual](../arquitetura.md) para N01–N12 e B1–B3. |
 | P-03 | Responder às lacunas L-01–L-12 com o professor ou responsável pelo produto. | Atualizar os cenários apenas com uma decisão registrada; não usar o aplicativo como fonte de regra implícita. |
 
@@ -56,7 +56,3 @@ Nenhuma pergunta abaixo autoriza implementar ou exigir uma resposta presumida. O
 - Os temporizadores de 60 segundos e de 75 + 15 segundos têm exemplos distintos; retorno à tela inicial não é cancelamento da reserva.
 - Sem comentários no código ou nos blocos Gherkin. A documentação explicativa permanece fora dos blocos.
 - Revisão documental e verificações estruturais locais realizadas. Cenários não executados no navegador; execução pertence à Etapa 2.
-
-## Proveniência de IA
-
-O pedido de design e as diretrizes de revisão estão em [prompts da Etapa 1](../prompts/etapa-1.md). O registro de skills está em [skills da Etapa 1](../skills/README.md). Nenhuma skill externa foi aplicada nesta etapa; esse fato está documentado sem atribuir o trabalho a uma skill inexistente.

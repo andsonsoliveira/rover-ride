@@ -133,11 +133,10 @@ O workflow lê `BASE_URL` de `${{ vars.BASE_URL }}`. Em **Settings → Secrets a
 
 Para iniciar manualmente, abra **Actions → Rover Ride tests → Run workflow**. Ao terminar, abra a execução e baixe em **Artifacts** o pacote `rover-ride-playwright-<número>`, que contém `reports/html/`, `reports/junit.xml` e `test-results/`. O upload é solicitado mesmo quando os testes falham, e os artefatos ficam disponíveis por 14 dias. Uma falha definitiva mantém o job com status de falha.
 
-## Cenários, referências e prompts
+## Documentação
 
 - [Cenários e rastreabilidade do Kiosk](docs/kiosk/README.md): [catálogo](docs/kiosk/catalogo.md), [diárias](docs/kiosk/diarias.md), [dados e confirmação](docs/kiosk/dados-e-confirmacao.md), [recibo](docs/kiosk/recibo.md), [consulta](docs/kiosk/consulta.md) e [inatividade](docs/kiosk/inatividade.md).
 - Materiais oficiais: [requisitos](docs/requirements.md) e [schemas](docs/schemas.md). A instalação acadêmica está no README do pacote `rover-ride-aluno-52831e3.zip`.
-- Prompts: [Etapa 0](docs/prompts/etapa-0.md), [Etapa 1](docs/prompts/etapa-1.md), [Etapa 2](docs/prompts/etapa-2.md), [Etapa 3](docs/prompts/etapa-3.md), [Etapa 4](docs/prompts/etapa-4.md), [Etapa 5](docs/prompts/etapa-5.md) e [Etapa 6](docs/prompts/etapa-6.md).
-- [Prompt da revisão final](docs/prompts/revisao-final.md) e [registro de skills](docs/skills/README.md).
+- [Registro de prompts e skills](docs/skills/README.md).
 - Validações registradas: [suíte da Etapa 3](output/etapa-3.md), [Vercel na Etapa 4](output/etapa-4.md) e [relatórios na Etapa 5](output/etapa-5.md).
 - [Documentação do Playwright](https://playwright.dev/docs/intro).
