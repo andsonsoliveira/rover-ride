@@ -1,27 +1,11 @@
 import { faker } from '@faker-js/faker';
 import { test, expect } from './fixtures/app.fixture';
-import type { TestDatabase } from './support/database';
+import { seedOrder } from './support/orders';
 import { birthDateAtAge, birthDateBeforeAge } from './support/birth-date';
 
 async function openCatalog(app: { start: { open(): Promise<void>; startRental(): Promise<void> } }) {
   await app.start.open();
   await app.start.startRental();
-}
-
-async function seedOrder(database: TestDatabase, roverId: string, customer: { name: string; email: string; passport: string }, status: 'confirmed' | 'cancelled' = 'confirmed') {
-  const [order] = await database.insertInto('orders').values({
-    reservation_code: `LR-${faker.string.alphanumeric(6).toUpperCase()}`,
-    rover_id: roverId,
-    customer_name: customer.name,
-    customer_email: customer.email,
-    customer_passport: customer.passport,
-    customer_birth_date: new Date('1990-01-01'),
-    days_count: 1,
-    daily_rate: '101.25',
-    total_amount: '101.25',
-    status,
-  }).returning(['reservation_code']).execute();
-  return order.reservation_code as string;
 }
 
 test('@N01 catálogo contém dez rovers em ordem crescente de diária', async ({ app, database }) => {
@@ -35,6 +19,7 @@ test('@N02 rover com reserva confirmada fica indisponível sem preço ou seleç�
   await seedOrder(database, rover.id, customer);
   await openCatalog(app);
   await app.catalog.expectRoverUnavailable(rover.model);
+  await app.catalog.attemptUnavailableSelection(rover.model);
 });
 
 test('@N03 inicia com uma diária e calcula o total para uma, duas e três diárias', async ({ app, rover }) => {
@@ -101,14 +86,16 @@ test('@N07 valida limites dos campos e mantém os demais dados após erro', asyn
   await app.reservation.fillName('A'.repeat(121));
   await app.reservation.confirm();
   await app.reservation.expectAlert('120 caracteres');
-  await app.reservation.nameValue('A'.repeat(121));
+  await app.reservation.customerValues({ ...customer, name: 'A'.repeat(121) });
   await app.reservation.fillName('Ana QA');
   await app.reservation.fillPassport('ABCD');
   await app.reservation.confirm();
   await app.reservation.expectAlert('5 caracteres');
+  await app.reservation.customerValues({ ...customer, name: 'Ana QA', passport: 'ABCD' });
   await app.reservation.fillPassport('A'.repeat(31));
   await app.reservation.confirm();
   await app.reservation.expectAlert('30 caracteres');
+  await app.reservation.customerValues({ ...customer, name: 'Ana QA', passport: 'A'.repeat(31) });
   await app.reservation.fillPassport(customer.passport);
   await app.reservation.fillEmail('email-invalido');
   await app.reservation.confirm();
@@ -130,10 +117,10 @@ test('@N07 valida limites dos campos e mantém os demais dados após erro', asyn
   await app.reservation.expectReceipt(maximumCustomer, secondRover, 1, '101.25');
 });
 
-test('@N08 recusa passaporte que já possui reserva confirmada e mantém os dados', async ({ app, database, rover, customer }) => {
+test('@N08 recusa passaporte que já possui reserva confirmada e mantém os dados', async ({ app, database, rover, secondRover, customer }) => {
   await seedOrder(database, rover.id, customer);
   await openCatalog(app);
-  await app.catalog.chooseFirstAvailable();
+  await app.catalog.chooseRover(secondRover.model);
   await app.duration.continue();
   await app.reservation.fillCustomer(customer);
   await app.reservation.confirm();
@@ -160,10 +147,9 @@ test('@N10 consulta reserva recém-criada pelo código e passaporte normalizados
   await app.reservation.fillCustomer(customer);
   await app.reservation.confirm();
   const code = await app.reservation.reservationCode();
-  expect(code).toBeTruthy();
   await app.start.open();
   await app.start.startLookup();
-  await app.lookup.submit(`  ${code!.toLowerCase()}  `);
+  await app.lookup.submit(`  ${code.toLowerCase()}  `);
   await app.lookup.expectReceipt('Sua reserva', code);
   await app.start.open();
   await app.start.startLookup();
@@ -179,14 +165,13 @@ test('@N11 não encontra reserva cancelada nem valor parcial de uma confirmada',
   await app.reservation.fillCustomer(otherCustomer);
   await app.reservation.confirm();
   const confirmedCode = await app.reservation.reservationCode();
-  expect(confirmedCode).toBeTruthy();
   await app.start.open();
   await app.start.startLookup();
   await app.lookup.submit(cancelledCode);
   await app.lookup.expectNotFound();
   await app.start.open();
   await app.start.startLookup();
-  await app.lookup.submit(confirmedCode!.slice(0, 4));
+  await app.lookup.submit(confirmedCode.slice(0, 4));
   await app.lookup.expectNotFound();
 });
 

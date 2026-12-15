@@ -31,6 +31,7 @@ Funcionalidade: Retomar ou encerrar o atendimento no totem
       | formulário de consulta      |
       | consulta sem correspondência|
 
+  @B1
   Esquema do Cenário: Avisar após 75 segundos sem interação
     Dado que o cliente está preenchendo seus dados
     Quando transcorrerem <segundos> segundos sem interação
@@ -61,6 +62,7 @@ Funcionalidade: Retomar ou encerrar o atendimento no totem
     E transcorre mais 1 segundo sem interação
     Então deve continuar preenchendo seus dados sem o aviso de inatividade
 
+  @B1
   Esquema do Cenário: Encerrar quando terminar a contagem do aviso
     Dado que o aviso "Ainda está aí?" acaba de iniciar a contagem de 15 segundos
     E o cliente não respondeu ao aviso

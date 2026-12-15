@@ -5,7 +5,7 @@
   "description": "Suíte Playwright do desafio Rover Ride — Método ADT",
   "packageManager": "yarn@1.22.22",
   "engines": {
-    "node": ">=20.12.0"
+    "node": "^22.14.0"
   },
   "scripts": {
     "test": "playwright test",

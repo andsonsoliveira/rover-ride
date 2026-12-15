@@ -8,14 +8,6 @@ export class CatalogPage {
     return this.page.getByTestId('rover-tile').evaluateAll(tiles => tiles.map(tile => tile.getAttribute('data-rover-code')));
   }
 
-  async availableRates() {
-    return this.page.locator('[data-testid="rover-tile"][data-available="true"]').allInnerTexts();
-  }
-
-  async chooseFirstAvailable() {
-    await this.page.locator('[data-testid="rover-tile"][data-available="true"]').first().click();
-  }
-
   async expectRoverAvailable(model: string) {
     await expect(this.page.getByTestId('rover-tile').filter({ hasText: model })).toHaveAttribute('data-available', 'true');
   }
@@ -30,5 +22,12 @@ export class CatalogPage {
 
   async chooseRover(model: string) {
     await this.page.getByTestId('rover-tile').filter({ hasText: model }).click();
+  }
+
+  async attemptUnavailableSelection(model: string) {
+    await this.chooseRover(model);
+    await expect(this.page).toHaveURL(/\/rovers\/?$/);
+    await expect(this.page.getByRole('heading', { name: 'Conheça nossa frota' })).toBeVisible();
+    await expect(this.page.getByTestId('days-screen')).toHaveCount(0);
   }
 }

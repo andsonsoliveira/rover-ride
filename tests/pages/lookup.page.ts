@@ -24,6 +24,11 @@ export class LookupPage {
 
   async expectReceipt(title: string, code?: string) {
     await expect(this.page.getByRole('heading', { name: title })).toBeVisible();
-    if (code) await expect(this.page.getByText(code, { exact: true })).toBeVisible();
+    if (code) await expect(this.page.getByTestId('reservation-code')).toHaveText(code);
+  }
+
+  async expectCustomerAndRover(name: string, model: string) {
+    await expect(this.page.getByTestId('receipt-customer-name')).toHaveText(name);
+    await expect(this.page.getByTestId('receipt-rover-model')).toHaveText(model);
   }
 }

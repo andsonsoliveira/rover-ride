@@ -43,7 +43,7 @@ Nenhuma pergunta abaixo autoriza implementar ou exigir uma resposta presumida. O
 | ID | Pendência | Tratamento |
 | --- | --- | --- |
 | P-01 | O exemplo `docs/storefront/README.md` do Lunar Pass não foi fornecido nem encontrado nos diretórios locais consultados (`~/Projetos` e `~/Downloads`). | O conteúdo foi organizado por fonte, rastreabilidade, lacunas, impacto e estado. A comparação do formato exato com o exemplo permanece pendente de acesso ao material. |
-| P-02 | Transformar os exemplos em testes executáveis na Etapa 2. | Definir dados sintéticos concretos para os comprimentos, preparação isolada de reservas, controle de tempo e modo de reproduzir concorrência. Não há execução de navegador nesta etapa. |
+| P-02 | Registro histórico da Etapa 1. A Etapa 2 executou dois exemplos e a automação começou na Etapa 3. | Consulte a [matriz atual](../arquitetura.md) para N01–N12 e B1–B3. |
 | P-03 | Responder às lacunas L-01–L-12 com o professor ou responsável pelo produto. | Atualizar os cenários apenas com uma decisão registrada; não usar o aplicativo como fonte de regra implícita. |
 
 ## Revisão realizada

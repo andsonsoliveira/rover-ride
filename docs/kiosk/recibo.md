@@ -35,6 +35,7 @@ Funcionalidade: Receber a confirmação e encerrar o atendimento
     Então deve retornar à tela inicial
     E sua reserva deve continuar confirmada
 
+  @B2
   Esquema do Cenário: Aplicar o tempo próprio do recibo
     Dado que o recibo começou a ser exibido
     E o cliente não concluiu o atendimento

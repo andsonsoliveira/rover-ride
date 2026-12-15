@@ -71,6 +71,7 @@ Funcionalidade: Consultar uma reserva confirmada
     Quando o cliente consulta "AB12345"
     Então deve receber somente o recibo "LR-8A3B6C"
 
+  @B3
   Cenário: Priorizar o código sobre o passaporte
     Dado que a reserva confirmada "LR-7D2X5Q" pertence ao passaporte "AB12345"
     E a reserva confirmada "LR-8A3B6C" pertence ao passaporte "LR-7D2X5Q"

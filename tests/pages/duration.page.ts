@@ -7,16 +7,10 @@ export class DurationPage {
     await expect(this.page.getByRole('radio', { name: /^1 diária/ })).toBeChecked();
   }
 
-  async restart() {
-    await this.page.getByRole('link', { name: 'Recomeçar' }).click();
-  }
-
-  async expectLoaded(model: string) {
-    await expect(this.page.getByRole('heading', { name: model })).toBeVisible();
-  }
-
   async choose(days: number) {
-    await this.page.getByTestId(`days-option-${days}`).locator('..').click();
+    const radio = this.page.getByRole('radio', { name: new RegExp(`^${days} diária`) });
+    await this.page.locator('label').filter({ has: radio }).getByText(String(days), { exact: true }).click();
+    await expect(radio).toBeChecked();
   }
 
   async expectTotal(amount: string) {

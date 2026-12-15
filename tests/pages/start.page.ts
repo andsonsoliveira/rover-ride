@@ -7,11 +7,8 @@ export class StartPage {
     await this.page.goto('/');
   }
 
-  async expectLanguage(language: string) {
-    await expect(this.page.locator('html')).toHaveAttribute('lang', language);
-  }
-
   async expectReady() {
+    await expect(this.page).toHaveURL(new URL('/', this.page.url()).href);
     await expect(this.page.getByRole('heading', { name: 'A Lua é grande demais para ir a pé.' })).toBeVisible();
   }
 

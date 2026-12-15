@@ -1,14 +1,14 @@
 # Rover Ride — suíte de testes do Kiosk
 
-Suíte Playwright com TypeScript do desafio Rover Ride, Método ADT do Papito. Os **13 testes** verificam a abertura do Kiosk e os fluxos de locação e consulta: catálogo de dez rovers, ordenação por diária, disponibilidade, cálculo de uma a três diárias, confirmação e recibo, idade mínima de 18 anos, validação dos dados, exclusividade de passaporte, disputa pelo mesmo rover e busca de reservas.
+Suíte Playwright com TypeScript do desafio Rover Ride, Método ADT do Papito. Os **16 testes** verificam a abertura do Kiosk e os fluxos de locação e consulta: catálogo de dez rovers, ordenação por diária, disponibilidade, cálculo de uma a três diárias, confirmação e recibo, idade mínima de 18 anos, validação dos dados, exclusividade de passaporte, disputa pelo mesmo rover e busca de reservas.
 
-O [teste de ambiente](tests/environment.spec.ts) verifica a tela inicial e o carregamento do catálogo. Os outros [12 testes](tests/kiosk.spec.ts) têm as tags abaixo:
+O [teste de ambiente](tests/environment.spec.ts) verifica a tela inicial e o carregamento do catálogo. A tabela reúne os [12 testes da matriz](tests/kiosk.spec.ts) e os [três bônus](tests/bonus.spec.ts).
 
 | Tag | Cobertura |
 | --- | --- |
 | `@N01` | Dez rovers ordenados por diária e código. |
-| `@N02` | Rover reservado indisponível, sem preço nem seleção. |
-| `@N03` | Uma diária inicial e atualização do total no rodapé para uma, duas e três diárias. |
+| `@N02` | Rover reservado indisponível, sem preço e sem avanço ao clicar. |
+| `@N03` | Rádio marcado e total no rodapé para uma, duas e três diárias. |
 | `@N04` | Confirmação da locação, conteúdo e privacidade do recibo. |
 | `@N05` | Indisponibilidade no catálogo após confirmar a reserva. |
 | `@N06` | Aceite de quem completa 18 anos hoje e recusa de quem completa amanhã. |
@@ -18,12 +18,19 @@ O [teste de ambiente](tests/environment.spec.ts) verifica a tela inicial e o car
 | `@N10` | Consulta por código e passaporte com normalização de espaços e maiúsculas. |
 | `@N11` | Ausência de resultado para reserva cancelada e código parcial. |
 | `@N12` | Obrigatoriedade do campo de consulta. |
+| `@B1` | Aviso aos 75 segundos sem interação e retorno ao início aos 90 segundos. |
+| `@B2` | Recibo da reserva visível até o retorno automático aos 60 segundos. |
+| `@B3` | Prioridade do código da reserva quando o mesmo termo é passaporte de outro cliente. |
 
-Os [cenários da Etapa 1](docs/kiosk/README.md) descrevem um escopo maior, incluindo inatividade; a cobertura automatizada atual está limitada aos casos acima. A [arquitetura da suíte](docs/arquitetura.md) detalha o mapeamento. Este repositório contém os testes e a documentação; a aplicação acadêmica fica em `../rover-ride-app`.
+Para executar só os bônus, use `yarn test --grep '@B[123]'`. B1 e B2 usam o relógio do Playwright.
+
+**Problema conhecido** — [primeira seleção de diárias com cache frio](output/bug-diarias.md). O teste N03 segue pelo catálogo.
+
+Os [cenários da Etapa 1](docs/kiosk/README.md) descrevem um escopo maior, incluindo casos de retomada do atendimento. A cobertura automatizada atual está limitada aos casos acima. A [arquitetura da suíte](docs/arquitetura.md) detalha o mapeamento. Este repositório contém os testes e a documentação; a aplicação acadêmica fica em `../rover-ride-app`.
 
 ## Instalação
 
-Use Node.js **20.12.0 ou superior** e Yarn Classic **1.22.22**, conforme o [package.json](package.json). O GitHub Actions usa Node.js 22. Na raiz deste repositório:
+Use Node.js **22.14.0 (ou versão 22.x posterior)** e Yarn Classic **1.22.22**, conforme o [package.json](package.json). O GitHub Actions usa Node.js 22.14.0. Na raiz deste repositório:
 
 ```bash
 yarn install --frozen-lockfile
@@ -91,7 +98,7 @@ yarn test:headed
 yarn test:ui
 ```
 
-A [configuração do Playwright](playwright.config.ts) usa Chromium, viewport de 1080 × 1920, locale `pt-BR` e um worker. Não há retries locais; no CI, são permitidas duas novas tentativas por teste com falha.
+A [configuração do Playwright](playwright.config.ts) usa Chromium, viewport de 1080 × 1920, locale `pt-BR` e um worker. Cada teste roda uma vez, inclusive no CI.
 
 ## Relatórios e evidências
 
@@ -130,7 +137,7 @@ Para iniciar manualmente, abra **Actions → Rover Ride tests → Run workflow**
 
 - [Cenários e rastreabilidade do Kiosk](docs/kiosk/README.md): [catálogo](docs/kiosk/catalogo.md), [diárias](docs/kiosk/diarias.md), [dados e confirmação](docs/kiosk/dados-e-confirmacao.md), [recibo](docs/kiosk/recibo.md), [consulta](docs/kiosk/consulta.md) e [inatividade](docs/kiosk/inatividade.md).
 - Materiais oficiais: [requisitos](docs/requirements.md) e [schemas](docs/schemas.md). A instalação acadêmica está no README do pacote `rover-ride-aluno-52831e3.zip`.
-- Prompts: [Etapa 1](docs/prompts/etapa-1.md), [Etapa 2](docs/prompts/etapa-2.md), [Etapa 3](docs/prompts/etapa-3.md), [Etapa 4](docs/prompts/etapa-4.md), [Etapa 5](docs/prompts/etapa-5.md) e [Etapa 6](docs/prompts/etapa-6.md).
-- [Registro de skills](docs/skills/README.md).
+- Prompts: [Etapa 0](docs/prompts/etapa-0.md), [Etapa 1](docs/prompts/etapa-1.md), [Etapa 2](docs/prompts/etapa-2.md), [Etapa 3](docs/prompts/etapa-3.md), [Etapa 4](docs/prompts/etapa-4.md), [Etapa 5](docs/prompts/etapa-5.md) e [Etapa 6](docs/prompts/etapa-6.md).
+- [Prompt da revisão final](docs/prompts/revisao-final.md) e [registro de skills](docs/skills/README.md).
 - Validações registradas: [suíte da Etapa 3](output/etapa-3.md), [Vercel na Etapa 4](output/etapa-4.md) e [relatórios na Etapa 5](output/etapa-5.md).
 - [Documentação do Playwright](https://playwright.dev/docs/intro).
