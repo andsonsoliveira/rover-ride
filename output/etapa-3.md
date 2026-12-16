@@ -24,4 +24,4 @@ A descoberta inicial expôs que a contagem de `rover-tile` era avaliada antes da
 
 ## 13º teste
 
-`tests/environment.spec.ts` é o teste de fumaça da Etapa 0, mantido além da matriz: valida a tela inicial e o catálogo carregado. Ele não substitui nem duplica asserções da cobertura oficial.
+`tests/environment.spec.ts` é o teste de fumaça da Etapa 0, mantido além da matriz: valida a tela inicial e o catálogo carregado.

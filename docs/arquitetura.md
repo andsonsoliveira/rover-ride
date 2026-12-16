@@ -4,7 +4,7 @@
 
 - `tests/kiosk.spec.ts` contém os cenários Playwright identificados por `@N01` a `@N12`.
 - `tests/pages/` encapsula os locators observados no Kiosk em Page Objects. Os seletores priorizam `data-testid` fornecidos pela aplicação e nomes acessíveis.
-- `tests/fixtures/app.fixture.ts` fornece `{ app }`, a conexão Kysely, um rover e dados de cliente Faker por teste.
+- `tests/fixtures/app.fixture.ts` fornece `{ app }`, a conexão Kysely, rovers e clientes gerados com Faker conforme as fixtures solicitadas.
 - `tests/support/database.ts` define o modelo Kysely das tabelas `rovers` e `orders` e constrói a conexão PostgreSQL a partir de `DATABASE_URL`.
 - `tests/support/birth-date.ts` gera datas de nascimento relativas à data atual, para validar idade sem datas fixas.
 
@@ -12,11 +12,11 @@
 
 N01 e o teste de ambiente consultam o catálogo inicial. N12 usa somente a interface. Os casos que precisam de massa criam um ou dois rovers com Faker. N06, N07, N08 e B3 usam dois. Em N08, a segunda tentativa ocorre em outro rover próprio, para que uma confirmação indevida também seja limpa. A fixture remove as reservas por ID do rover criado e depois remove esse rover. Os dados históricos ficam fora desse filtro.
 
-Para habilitar Kysely, criar `.env` local com `DATABASE_URL` PostgreSQL do projeto Supabase. O arquivo `.env` é ignorado pelo Git. Não usar a senha em argumentos de linha de comando, relatórios ou código. A suíte não usa service key no browser.
+A conexão usa `DATABASE_URL` do ambiente ou do `.env` local, ignorado pelo Git. A senha fica fora dos comandos, relatórios e código. O navegador não usa a chave de serviço.
 
 ## Tags
 
-Executar uma tag por vez com `npx playwright test --grep '@N01'`, substituindo pelo identificador desejado. Descobrir os testes sem executar com `npx playwright test --list --grep '@N01'`.
+O comando `yarn test --grep '@N01'` executa o caso N01. O comando `yarn test --list --grep '@N01'` lista os testes correspondentes sem executá-los.
 
 ## Cobertura oficial por tag
 

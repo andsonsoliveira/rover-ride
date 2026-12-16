@@ -26,11 +26,10 @@ test('@N03 inicia com uma diária e calcula o total para uma, duas e três diár
   await openCatalog(app);
   await app.catalog.chooseRover(rover.model);
   await app.duration.expectDefaultOneDay();
-  const options: Array<[number, string]> = [[1, '101.25'], [2, '202.50'], [3, '303.75']];
-  await app.duration.expectTotal(options[0][1]);
-  for (const [days, total] of options.slice(1)) {
-    await app.duration.choose(days);
-    await app.duration.expectTotal(total);
+  const dailyRate = 101.25;
+  for (let days = 1; days <= 3; days++) {
+    if (days > 1) await app.duration.choose(days);
+    await app.duration.expectTotal((dailyRate * days).toFixed(2));
   }
 });
 
@@ -75,40 +74,47 @@ test('@N06 permite quem completa dezoito anos hoje e recusa quem completa amanh�
 });
 
 test('@N07 valida limites dos campos e mantém os demais dados após erro', async ({ app, rover, secondRover, customer, otherCustomer }) => {
+  const NOME_MIN = 3;
+  const NOME_MAX = 120;
+  const PASSAPORTE_MIN = 5;
+  const PASSAPORTE_MAX = 30;
+  const nomeLongo = 'A'.repeat(NOME_MAX + 1);
+  const passaporteLongo = 'A'.repeat(PASSAPORTE_MAX + 1);
+
   await openCatalog(app);
   await app.catalog.chooseRover(rover.model);
   await app.duration.continue();
   await app.reservation.fillCustomer(customer);
   await app.reservation.fillName('AB');
   await app.reservation.confirm();
-  await app.reservation.expectAlert('3 caracteres');
+  await app.reservation.expectAlert(`${NOME_MIN} caracteres`);
   await app.reservation.customerValues({ ...customer, name: 'AB' });
-  await app.reservation.fillName('A'.repeat(121));
+  await app.reservation.fillName(nomeLongo);
   await app.reservation.confirm();
-  await app.reservation.expectAlert('120 caracteres');
-  await app.reservation.customerValues({ ...customer, name: 'A'.repeat(121) });
+  await app.reservation.expectAlert(`${NOME_MAX} caracteres`);
+  await app.reservation.customerValues({ ...customer, name: nomeLongo });
   await app.reservation.fillName('Ana QA');
   await app.reservation.fillPassport('ABCD');
   await app.reservation.confirm();
-  await app.reservation.expectAlert('5 caracteres');
+  await app.reservation.expectAlert(`${PASSAPORTE_MIN} caracteres`);
   await app.reservation.customerValues({ ...customer, name: 'Ana QA', passport: 'ABCD' });
-  await app.reservation.fillPassport('A'.repeat(31));
+  await app.reservation.fillPassport(passaporteLongo);
   await app.reservation.confirm();
-  await app.reservation.expectAlert('30 caracteres');
-  await app.reservation.customerValues({ ...customer, name: 'Ana QA', passport: 'A'.repeat(31) });
+  await app.reservation.expectAlert(`${PASSAPORTE_MAX} caracteres`);
+  await app.reservation.customerValues({ ...customer, name: 'Ana QA', passport: passaporteLongo });
   await app.reservation.fillPassport(customer.passport);
   await app.reservation.fillEmail('email-invalido');
   await app.reservation.confirm();
   await app.reservation.expectAlert('e-mail válido');
   await app.reservation.customerValues({ ...customer, name: 'Ana QA', email: 'email-invalido' });
 
-  const minimumCustomer = { ...customer, name: 'Ana', passport: faker.string.alphanumeric(5).toUpperCase() };
+  const minimumCustomer = { ...customer, name: 'Ana', passport: faker.string.alphanumeric(PASSAPORTE_MIN).toUpperCase() };
   await app.reservation.fillCustomer(minimumCustomer);
   await app.reservation.confirm();
   await app.reservation.expectReceipt(minimumCustomer, rover, 1, '101.25');
   await app.reservation.finishReceipt();
 
-  const maximumCustomer = { ...otherCustomer, name: 'A'.repeat(120), passport: faker.string.alphanumeric(30).toUpperCase() };
+  const maximumCustomer = { ...otherCustomer, name: 'A'.repeat(NOME_MAX), passport: faker.string.alphanumeric(PASSAPORTE_MAX).toUpperCase() };
   await app.start.startRental();
   await app.catalog.chooseRover(secondRover.model);
   await app.duration.continue();

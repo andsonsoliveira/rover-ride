@@ -6,11 +6,11 @@ Ao clicar em **2 diárias** logo que a tela do Vega S apareceu, o navegador marc
 
 **Nas duas tentativas de uso normal no navegador visível, o problema não apareceu.** Ao abrir a página, localizar o cartão e clicar uma vez, a seleção e o total mudaram corretamente. A URL passou a incluir `?days=2`.
 
-## Como encontramos a falha
+## Como encontrei a falha
 
-Na primeira regressão remota da auditoria de `e5f0495`, o teste `@N03` falhou ao conferir o Total do rodapé. Com um rover de teste a USD 101.25 por diária, o cartão de duas diárias mostrava USD 202.50, mas o rodapé ainda mostrava USD 101.25. O trace registrou o clique antes de alguns módulos JavaScript da tela terminarem de carregar.
+O teste `@N03` falhou na execução da suíte contra a Vercel. Com um rover de teste a USD 101.25 por diária, o cartão de duas diárias mostrava USD 202.50, mas o rodapé ainda mostrava USD 101.25. O trace registrou o clique antes de alguns módulos JavaScript da tela terminarem de carregar.
 
-Para investigar, repetimos a primeira seleção no Vega S. O Playwright consegue agir em milissegundos. Na tentativa abaixo, iniciou a ação de clique **2 ms depois de registrar o estado inicial**. Esse intervalo mede o tempo entre a leitura e o início da ação, não o tempo desde a abertura da página.
+Para investigar, repeti a primeira seleção no Vega S. O Playwright consegue agir em milissegundos. Na tentativa abaixo, iniciou a ação de clique **2 ms depois de registrar o estado inicial**. Esse intervalo mede o tempo entre a leitura e o início da ação, não o tempo desde a abertura da página.
 
 | Registro de 10/12/2026 em UTC | Evento | Opção marcada no formulário | Total no rodapé |
 | --- | --- | --- | --- |
@@ -36,4 +36,4 @@ Na abertura direta, tanto o clique no rótulo quanto o clique no número visíve
 
 ## Hipótese em investigação
 
-A tela pode aparecer antes de o JavaScript estar pronto para atualizar a seleção. Um clique imediato do Playwright pode atingir essa janela, enquanto o tempo de localizar o cartão visualmente pode ser suficiente para a página terminar de inicializar. Ainda não foi possível confirmar a causa interna, demonstrar que ela é a mesma nos dois rovers ou concluir que a falha só ocorre com automação.
+O clique pode ocorrer antes de o JavaScript ativar os controles. A causa permanece em investigação.

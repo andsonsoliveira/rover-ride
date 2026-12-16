@@ -21,8 +21,4 @@ Comando executado na raiz da suíte:
 BASE_URL=https://rover-ride-rouge.vercel.app yarn test
 ```
 
-Resultado real: **13 passed (1.4 min)**, sem falhas. Foram executados o smoke test `tests/environment.spec.ts` e os doze casos da matriz oficial `@N01` a `@N12` em Chromium. A variável BASE_URL apontou ao domínio de produção durante toda a execução; a origem observada pelo navegador Playwright MCP foi o mesmo domínio Vercel.
-
-## Revisão de segurança e massa
-
-Os 13 testes passaram sem alteração das asserções da matriz. A suíte manteve a geração e a limpeza limitadas às massas próprias de cada teste. O diff desta etapa contém somente documentação do relatório, prompt e registro de skills; nenhum arquivo `.env`, DATABASE_URL, senha do banco ou token Vercel foi preparado para o commit.
+**13 testes (antes dos bônus) passaram em 1,4 min** no Chromium, incluindo o teste de ambiente e N01–N12. O Playwright MCP confirmou a origem da Vercel.

@@ -1,7 +1,5 @@
 # Revisão da suíte
 
-Síntese dos prompts técnicos da revisão.
-
 - Conferir a instalação, os filtros por tag, a configuração do banco e os relatórios a partir de um clone limpo.
 - Validar os limites de nome e passaporte nos recibos e a retenção dos campos após erros.
 - Comparar a seleção de diárias com o total do rodapé em uma única interação. Registrar falhas com cache frio e distinguir o acesso direto da navegação pelo catálogo.

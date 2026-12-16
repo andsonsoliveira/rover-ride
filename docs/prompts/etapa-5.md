@@ -1,7 +1,5 @@
 # Etapa 5 — Relatórios
 
-Escopo técnico do prompt original.
-
 Revise a configuração existente do Playwright. Configure o relatório HTML em reports/html/ e o JUnit em reports/junit.xml. Use trace: 'retain-on-failure', screenshot: 'only-on-failure' e video: 'off'. A captura precisa funcionar também quando retries for zero.
 
 Valide tanto o caminho de sucesso quanto o de falha:

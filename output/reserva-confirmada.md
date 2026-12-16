@@ -7,7 +7,7 @@
 - Dados sintéticos: Ana Rover Ride, `ana.rover@example.com`, passaporte `RRTEST001`, nascimento `10/12/2000`; uma diária.
 - Resultado esperado: confirmar a reserva, apresentar data/hora, código, rover, valores, pagamento na retirada, nome e passaporte sob “Piloto”, instrução de retirada e omitir e-mail e nascimento.
 - Observação: a aplicação confirmou a reserva `LR-FHVX3Z`, Tycho XR (`RVR-001`), uma diária de USD 50.00, total USD 50.00. O recibo mostrou data/hora `10/12/2026 18:36` no horário exibido pela aplicação, “Pagamento na retirada”, “Piloto”, nome, passaporte e instrução para apresentar o código. Não exibiu e-mail nem nascimento.
-- Status: **PASSOU** para o comportamento observado.
+- Status: **PASSOU**.
 - Evidência: [recibo da reserva confirmada](evidence/reserva-confirmada.png).
 
-A diferença entre o horário local aproximado da execução (14:36 em Manaus) e 18:36 exibido no recibo equivale a UTC; o fuso do produto permanece em aberto em L-01. O status cobre somente os critérios observáveis deste cenário nesta execução.
+O recibo mostra 18:36, quatro horas à frente do horário local aproximado. O fuso do produto segue em aberto em L-01.

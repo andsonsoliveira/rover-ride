@@ -7,7 +7,5 @@
 - Dados sintéticos da tentativa recusada: Ana Rover Ride 2, `ana.rover2@example.com`, passaporte `RRTEST001`, nascimento `10/12/2000`; rover Vega S (`RVR-021`), uma diária. O rover estava disponível e o passaporte já tinha reserva confirmada.
 - Resultado esperado: recusar a reserva com mensagem explicativa e preservar os dados preenchidos.
 - Observação: a aplicação permaneceu na etapa “Seus dados”, mostrou o alerta “Este passaporte já possui uma locação.” e manteve nome, e-mail, passaporte e nascimento preenchidos.
-- Status: **PASSOU** para o comportamento observado.
+- Status: **PASSOU**.
 - Evidência: [recusa por passaporte ocupado](evidence/reserva-recusada.png).
-
-O teste confirma a recusa por passaporte ocupado; não avalia outros motivos de recusa nem conflitos de mensagem.
